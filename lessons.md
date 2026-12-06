@@ -1,0 +1,44 @@
+# 方法库（验过的好方法，下次同类问题直接调）
+
+规则（Arue 2026-12-06 18:11 立）：
+1. 遇到技术问题，不许凭记忆瞎答，先上 GitHub 找现成方案，验过再用。
+2. 找到的好方法，存进本库，下次同类问题直接调，不用重找。
+3. 同一个方法用满 5 次后，自动沉淀成技能（写 `skills/<slug>/SKILL.md`，本库标注已沉淀）。
+
+计数方法：每次用一个方法解决实际问题，计数 +1，并记下用在哪（任务/日期）。计数到 5 即沉淀，不用等 Arue 催。
+
+---
+
+## M-001 独立 UIWindow 装不了 UIVisualEffectView blur
+
+- 适用问题：悬浮面板/遮罩里 UIVisualEffectView 渲成实心白、透不出宿主内容；换 blur 材质（SystemMaterial → ultraThin）也不管用。
+- 方法：
+  1. 面板放进宿主 key window（同窗口）再用 blur——blur 只采宿主窗口内的内容，独立窗口里没有宿主内容可采，只能渲出材质底色（白）。
+  2. 圆角只加在 UIVisualEffectView 自身的 layer 上（`layer.cornerRadius` + 自身 `masksToBounds`）；不要在祖先容器上加 cornerRadius + clipsToBounds（祖先 mask 会让 effect 失效；直接加在 effectView 自身的 mask 会被转发，是允许的）。
+  3. 兜底：同窗口走不通时，去掉 UIVisualEffectView，改纯半透明 tint（白 30% 左右）——普通 alpha 合成跨窗口是通的，保证至少是透的。
+  4. 另：effectView 或其 superview 的 alpha < 1 会让效果不正确，保持 alpha = 1。
+- 来源：Apple UIVisualEffectView 文档；slavins-co/keep-in-touch `tasks/lessons.md`（独立 UIWindow 盖得住系统弹窗但装不了 blur，要真模糊就放同一窗口）。
+- 验证：已验——父侧审计 BHOverlay.m（1063 行）确认遮罩层级无白底；061 两轮换材质均失败，机理与文档一致；**062 真机验证失败**：面板彻底打不开（点小球后小球消失、面板始终不出现，2026-12-06 19:49 录屏 9.5 秒）——同窗口 blur 的机理没错，但 062 的窗口搬家本身把打开路径弄坏了，待任务 063 排查（key window 解析 / z-order / 打开失败无恢复）。
+- 用了 2 次（任务 062，2026-12-06）。
+- 状态：真机验证失败，待任务 063 结论。
+- 后续（2026-12-06 21:31，任务 065 真机）：宿主窗口修好了，三次点按全是 `branch=host glass=UIGlassEffect`，机理证实；但大圆盘照样发白——发白的是圆盘本身的填充/描边，不是 blur 的问题。结论：M-001 机理有效，065 的玻璃已修好；面板不透明的问题已转由任务 066（去掉大圆盘）解决。
+
+## M-002 iOS 26 液态玻璃（UIGlassEffect）+ 低系统降级
+
+- 适用问题：给插件面板/宿主界面加液态玻璃效果。
+- 方法：iOS 26+ 用 UIGlassEffect（Regular/Clear 两档 + interactive 按压动效 + capsule 圆角），低系统用 DKGlassGuard 守卫（灰显开关、清掉已存键值、降级普通磨砂）；玻璃垫在内容下方（UIVisualEffectView，userInteractionEnabled=NO）；每个面单独开关 + Clear 变体；深浅色取 UIWindowScene trait。
+- 来源：GitHub HierarchThurs/DYKiller（抖音插件，已读源码）。
+- 验证：已读源码，未真机验证。
+- 用了 1 次（液态玻璃风决策，2026-12-06）。
+- 状态：待真机验证。
+
+## M-003 无头浏览器逐帧验动画：--virtual-time-budget 下 rAF 只有个位数帧
+
+- 适用问题：用 headless shell + `--virtual-time-budget` 截图验证带 rAF 驱动的动画（本例：面板 mockup 的球飞出/收回）。
+- 方法：
+  1. 定时器（setTimeout/click）在虚拟时间下会按时触发，但 rAF 极度饥饿——实测 3000ms 预算只跑了 8 帧（计数器 f:8 t:3158），动画根本走不完，别误判成代码 bug。
+  2. 验动画终态：测试副本里把帧循环改由 `setInterval(function(){frame(performance.now())},16)` 驱动（定时器在虚拟时间下会足额触发）；**必须传时间戳**——frame(now) 取 now 做参数，直接 `setInterval(frame,16)` 会传 undefined，dt 变 NaN，动画直接冻住（2026-12-06 22:48 亲手踩中）。
+  3. 截图仍用 `--virtual-time-budget`，终态（收回完成、入口球回来）能验到；中间帧看 200/450/900ms 几个预算点。
+- 验证：已验——收回动画终态（入口球回来、提示文案恢复）用该法验过。
+- 用了 1 次（面板 mockup 收回动画，2026-12-06）。
+- 状态：可用。
