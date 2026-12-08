@@ -3,13 +3,14 @@
 适用范围：仅 BluedHush 新搭建插件（Ai-TuTu `projects/bluedhush/`）。
 旧 1:1 逆向已暂停封存，不在本页范围内；LiveContainer 是另一个项目，不碰、不报。
 
-## 当前状态（2026-12-08 18:55）
+## 当前状态（2026-12-08 20:05）
 
-- 任务 074 REV15 **代码侧完成、干净检出 0 error 编过、真机未测**。
-  Ai-TuTu 代码 `6591c7b`；三件套 deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`、plist 76 B；tag `074R15-20261208`。
-- REV15 修：soulmate getter 返回类型（int + method_getTypeEncoding 校验 + definesSelf + 补 GJIMChatSessionModel）、
-  三卡片扫藏/高度两路 key 对齐到 no_nearby_ad、y=109 约束四项探测、防抖覆盖三个关闭入口 + bounce 并行化。
-- **REV14 / REV12 / REV10 / REV9 一律禁装**；设备从 REV13 升级装 REV15；REV15 若闪退回滚 **REV13**。
+- 任务 074 REV16 **代码侧完成、干净检出 0 error 编过、真机未测**。
+  Ai-TuTu 代码 `4345955`；三件套 deb 78,524 B `79665ba52470`、dylib 261,752 B `f8386a20f808`、plist 76 B；tag `074R16-20261208`。
+- REV16 修：白块三处根因（contentH 目标值基准 / caller 探针改前后值+背调 / 早返全程留痕）、
+  我的页服务 cell 三路 key 统一到 no_mine_service、purgeResidual 接进 sweep walk、
+  新 key no_official_acct + P-A setAllSessions 取样钩子（**过滤器未写，谓词待取样定**）、soulmate 日志节流。
+- **REV14 / REV12 / REV10 / REV9 禁装**；设备从 REV15 升级装 REV16；闪退回滚 **REV15**。
 - v1 只做 fkj 起步源码的 12 组 hook；开关默认全开；宿主 Blued 7.50.3；包名 com.aitu.bluedhush 1.0.0。
 
 ## 仓库链接
@@ -33,18 +34,18 @@
 
 ## 最新任务
 
-- 074 REV15（代码完成、真机待测）。记录见
-  [sessions/2026-12-08-task-074-rev15.md](../sessions/2026-12-08-task-074-rev15.md)。
-- 待补：真机全项（灵魂伴侣进出 3 次不闪退是首测场景）、y=109 的 (a)/(b) 选择、purgeResidual 调用接线、
-  第三处心形 dump。
+- 074 REV16（代码完成、真机待测）。记录见
+  [sessions/2026-12-08-task-074-rev16.md](../sessions/2026-12-08-task-074-rev16.md)。
+- 待补：白块 dump 验收、P-A 取样行 → 定谓词 → 写过滤器、我的页三假设判定、(a)/(b) 约束选择。
 
 ## 关键数字
 
-- REV15 三件套：deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`、plist 76 B `8c97ffce1adc`。
-- REV13（当前设备版本）：deb 69,362 B `ee802669`、dylib 228,176 B `c5238747`（禁装 REV14）。
-- replacement 共 18 个（12 r12_ + 6 r14_）、guard 25 个（19+6）、StoreOrig 调用 5 处、reloadData 1 处（:735）。
-- `BHSettingsKeys.h` 21 行 / 18 个 key；pj[] 11 项、pk[] 10 项。
-- 沙箱 sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`；build 脚本必须 `D=$(pwd)`。
+- REV16 三件套：deb 78,524 B `79665ba52470`、dylib 261,752 B `f8386a20f808`、plist 76 B `8c97ffce1adc`。
+- REV15（当前设备版本）：deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`。
+- 白块根因数字：嵌套表 y=109 + 高 168 = 277 = 主表 header 高；`nearby header fixed` 65 秒 0 条。
+- `BHSettingsKeys.h` **22 行** / 19 个 key（新增 no_official_acct）。
+- replacement 18 个、guard 25 个（+1 P-A）、reloadData 1 处（DelegatePatch:765）。
+- 沙箱 sg-sgp04；build 脚本 `D=$(pwd)`；大文件回传走 tar.gz + ssh cat。
 
 ## 边界（红线）
 

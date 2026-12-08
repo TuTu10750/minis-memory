@@ -48,8 +48,8 @@
 
 ## 进行中的任务
 
-- 任务 074 REV15（2026-12-08 18:32–18:55）：修 REV14 验收 1 致命（soulmate getter 返回类型错配 → 改 int + 类型编码校验
-  + definesSelf + 补 GJIMChatSessionModel）+ 4 中危（三卡片两路 key 对齐、y=109 约束调查、防抖补全、报告口径）。
-  Ai-TuTu `6591c7b`，三件套 deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`。
-  记录见 [sessions/2026-12-08-task-074-rev15.md](sessions/2026-12-08-task-074-rev15.md)。
-  下一步：真机全项（含灵魂伴侣进出不闪退）+ 聊天列表/窗口 dump。
+- 任务 074 REV16（2026-12-08 19:47–20:05）：修 REV15 验收 2 中危（y109 caller 探针先天失效、purgeResidual 死代码）
+  + 真机白块根因（contentH 以宿主恢复后的 frame 为基准 → 永远静默）+ 新目标「服务消息 / 小蓝情报局」。
+  Ai-TuTu `4345955`，三件套 deb 78,524 B `79665ba52470`、dylib 261,752 B `f0086a20`（实为 `f8386a20f808`）。
+  记录见 [sessions/2026-12-08-task-074-rev16.md](sessions/2026-12-08-task-074-rev16.md)。
+  下一步：真机验白块（dump 为准）+ 把 P-A 取样行发回定谓词（过滤器仍未写，铁律）。
