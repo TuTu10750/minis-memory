@@ -66,3 +66,17 @@
 - 验证：已验——改后 clean13 编出 `c5238747a02d`，base13 是 `1f559284dd3d`，确实不同。
 - 用了 1 次（074 REV13，2026-12-08）。
 - 状态：可用。
+
+
+## M-006 replacement 里取 orig 不能用 class_getMethodImplementation
+
+- 适用问题：自己写的 replacement 想调原实现（orig）。
+- 方法：
+  1. 安装前用 `method_getImplementation(m)` 抓一份原 IMP，存到全局（如 `gR14OrigEnable`）。
+  2. replacement 里只调这份存下来的 IMP；判断「是不是我方」用 `if (o != (IMP)我的函数)`。
+  3. **绝不要**在 replacement 里写 `class_getMethodImplementation(object_getClass(self), _cmd)`——
+     装完之后它会查到我们自己刚装上去的 IMP，一调就自递归（074 REV14 中途踩中）。
+- 来源：本方法论（074 REV14，2026-12-08）。
+- 验证：已验——改成存槽后编译通过、@finally 成对、开关关走 orig 的日志路径正确。
+- 用了 1 次（074 REV14，2026-12-08）。
+- 状态：可用。
