@@ -48,8 +48,8 @@
 
 ## 进行中的任务
 
-- 任务 074 REV17（2026-12-08 21:06–21:35）：修 REV16 新致命闪退（P-A 取样器返回类型错配 → 默认下线 + void 签名 + 两项校验）
-  + 白块 (a) 约束级修法（top 约束 constant 109→0，不再写 frame.y）+ contentH<=1 拆早返。
-  Ai-TuTu `6f86694`，三件套 deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`。
-  记录见 [sessions/2026-12-08-task-074-rev17.md](sessions/2026-12-08-task-074-rev17.md)。
-  下一步：真机第一关（启动 10 秒 + 聊天列表 3 次不崩）→ 拿完整日志确认 setAllSessions: 编码 → 开取样。
+- 任务 074 REV18（2026-12-08 22:33–22:50）：修目标值 1.0→67（contentSize 兜底 + rowH 哨兵不求和 + 断自强化塌陷）
+  + header 粘住（probe a/b/c + 刷新后重写）+ M-1 参数形状比对。
+  Ai-TuTu `3c3c73d`，三件套 deb 79,742 B `1cfca44a7fc9`、dylib 278,152 B `b45172b17dc5`。
+  记录见 [sessions/2026-12-08-task-074-rev18.md](sessions/2026-12-08-task-074-rev18.md)。
+  下一步：真机看 +5s 是否仍 67、p_topHeight/syncTopHeader 两行定 (1)/(2)、蓝卡两份 dump、完整日志定编码。

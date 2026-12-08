@@ -3,13 +3,13 @@
 适用范围：仅 BluedHush 新搭建插件（Ai-TuTu `projects/bluedhush/`）。
 旧 1:1 逆向已暂停封存，不在本页范围内；LiveContainer 是另一个项目，不碰、不报。
 
-## 当前状态（2026-12-08 21:35）
+## 当前状态（2026-12-08 22:50）
 
-- 任务 074 REV17 **代码侧完成、干净检出 0 error 编过、真机未测**。
-  Ai-TuTu 代码 `6f86694`；三件套 deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`、plist 76 B；tag `074R17-20261208`。
-- REV17 修：REV16 致命闪退（P-A 取样器 `NSArray *` 声明 vs 真实 void → 默认下线 + void 签名 + definesSelf/编码比对）、
-  白块 (a) 约束级修法（top 约束 constant 109→0）、contentH<=1 拆早返、backtrace 改 BHLog。
-- **REV16 / REV14 / REV12 / REV10 / REV9 禁装**；设备从 REV15 升级装 REV17；闪退回滚 **REV15**。
+- 任务 074 REV18 **代码侧完成、干净检出 0 error 编过、真机未测**。
+  Ai-TuTu 代码 `3c3c73d`；三件套 deb 79,742 B `1cfca44a7fc9`、dylib 278,152 B `b45172b17dc5`、plist 76 B；tag `074R18-20261208`。
+- REV18 修：目标值 1.0→67（contentSize 兜底 + rowH 哨兵不求和 + 断自强化塌陷）、header 粘住 probe(a/b/c) + 刷新后重写、
+  M-1 参数形状 `@:@` 比对、purge 0 次明文日志、恢复 sessionId==-1 禁令注释。
+- **REV16 / REV14 / REV12 / REV10 / REV9 禁装**；设备从 REV17 升级装 REV18；闪退回滚 **REV15**。
 - v1 只做 fkj 起步源码的 12 组 hook；开关默认全开；宿主 Blued 7.50.3；包名 com.aitu.bluedhush 1.0.0。
 
 ## 仓库链接
@@ -33,19 +33,17 @@
 
 ## 最新任务
 
-- 074 REV17（代码完成、真机待测）。记录见
-  [sessions/2026-12-08-task-074-rev17.md](../sessions/2026-12-08-task-074-rev17.md)。
-- 待补：真机第一关（启动 10 秒 + 聊天列表 3 次不崩）、`setAllSessions:` 编码实证、白块 dump 验收、
-  contentH<=1 的 (i)/(ii)/(iii) 判定、我的页三假说、8 项开关恢复。
+- 074 REV18（代码完成、真机待测）。记录见
+  [sessions/2026-12-08-task-074-rev18.md](../sessions/2026-12-08-task-074-rev18.md)。
+- 待补：真机白块（+5s 仍 67）、p_topHeight/syncTopHeader 定 (1)/(2)、蓝卡两份 dump、完整日志定编码、三假说、开关、面板。
 
 ## 关键数字
 
-- REV17 三件套：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`、plist 76 B `8c97ffce1adc`。
-- REV15（当前设备版本，回滚位）：deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`。
-- **REV16 禁装**（启动 3 秒闪退）：deb 78,524 B `79665ba52470`。
-- 计数：replacement 18（12 r12_ + 6 r14_）、guard 25（19+6）、`cellForRowAtIndexPath:` 4 处 0 调用、reloadData 1 处(:765)。
-- `BH_ENABLE_PA_SAMPLER 0`（P-A 取样器默认下线，编码未确认）。
-- 沙箱 sg-sgp04；build 脚本 `D=$(pwd)`；大文件回传走 tar.gz + scp。
+- REV18 三件套：deb 79,742 B `1cfca44a7fc9`、dylib 278,152 B `b45172b17dc5`、plist 76 B。
+- REV17（设备当前版本）：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`。
+- 白块关键数：目标 67（contentSize）、REV17 算成 1.0（sumH=-4.0, rowH=-1.0）；header 277 = 109+168。
+- 计数：replacement 编译态 18 / 源码态 19；guard 25/26；`cellForRowAtIndexPath:` 4 处 0 调用；reloadData 1 处(:765)。
+- `BH_ENABLE_PA_SAMPLER 0`（编码仍未确认）。
 
 ## 边界（红线）
 
