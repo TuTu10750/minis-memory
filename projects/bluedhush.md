@@ -33,21 +33,18 @@
 
 ## 最新任务
 
-- 076 class-dump-7.50.3（2026-12-08）：**成功**。整份类表已归档 TanTa `tables/objc_meta-7.50.3.txt`
-  （14,839 类 / 281,128 方法，SHA `85a518768df1…`）。`setAllSessions:` = `v24@0:8@16`（void）。
-  记录见 [sessions/2026-12-08-task-076-class-dump.md](../sessions/2026-12-08-task-076-class-dump.md)。
-- 074 REV18（代码完成、真机待测）：白块目标值 1.0→67 + header 粘住 probe + 参数形状比对。
-- 待补（REV19）：宏改 1 恢复取样、`p_topHeight`（`d`）直调定 277 来源、
-  `synchronizeTopHeaderWithHeight:`（`v@:d`）装定位钩子、三个高度方法查父类/分类、真机白块/蓝卡/开关/面板。
+- 074 REV19（代码完成、真机待测）：断重入路 + 白块三态目标 + 编码归一化 + 恢复取样。记录见
+  [sessions/2026-12-09-task-074-rev19.md](../sessions/2026-12-09-task-074-rev19.md)。
+- 待补：真机第一关（启动+刷新5次+聊天列表3次不崩）、白块落哪态（大概率 277/423.5，非 176）、
+  P0-2 归一化日志、P0-1 找卡片行数据层来源、`p_baseHeaderHeight` 归属核对。
 
 ## 关键数字
 
-- 7.50.3 类表：14,839 类 / 281,128 方法 / 295,967 行 / 15,486,647 B / SHA `85a518768df1718326f9bf9545ade6c7f8ed970dbfd6902d0a5f6247d58fa1fd`；`BD*` 类 3,759。
-- 已归档三处：TanTa `tables/objc_meta-7.50.3.txt`、本机 `/var/minis/shared/bluedhush/tables/`、`/var/minis/workspace/tables/`。
-- IPA：`/root/blued7503.ipa` 247,569,909 B，SHA `0f77a03789eda578…`，版本 7.50.3，cryptid=0。
-- 关键编码：`BDSessionViewController setAllSessions: v24@0:8@16`；`BDNearbyTopFixView p_topHeight d16@0:8`；
-  `synchronizeTopHeaderWithHeight: v24@0:8d16`；`+/-vipCardHeight d16@0:8`；`updateVipCardHidden: v20@0:8B16`。
-- 沙箱 dump 脚本：`/root/dump76b.py`；原表 `/root/dump76/table.txt`。
+- REV19 三件套：deb 80,942 B `7f51194744b1`、dylib 278,680 B `1ed916f9ef7d`、plist 76 B。
+- REV17（设备当前版本）：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`。
+- 白块基线：宿主稳定恢复 Header = 423.5（109+101+146.5+67）；三态目标 176/322.5/277/423.5。
+- 计数：replacement 编译态 19 / 源码态 20；guard 26/27；`cellForRowAtIndexPath:` **4 处**（任务书写 5 处）；reloadData 1 处。
+- `BH_ENABLE_PA_SAMPLER` 已改 1（编码由 076 表证实 `v24@0:8@16`）。
 
 ## 边界（红线）
 

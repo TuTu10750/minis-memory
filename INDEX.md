@@ -48,9 +48,9 @@
 
 ## 进行中的任务
 
-- 任务 076 class-dump-7.50.3（2026-12-08 23:18–23:35）：**成功**。用 Arue 传的 7.50.3 IPA（未加密 cryptid=0）
-  自写 ObjC 元数据解析器 dump 出整份类表：**14,839 类 / 281,128 方法 / 295,967 行**，
-  已推 TanTa `bluedhush-exchange/tables/objc_meta-7.50.3.txt`（SHA `85a518768df1…`）。
-  **`setAllSessions:` = `v24@0:8@16`（void）**，REV16 闪退根因坐实；`p_topHeight` = `d`；`synchronizeTopHeaderWithHeight:` = `v@:d`。
-  记录见 [sessions/2026-12-08-task-076-class-dump.md](sessions/2026-12-08-task-076-class-dump.md)。
-  下一步：REV19 —— 宏改 1 恢复取样、p_topHeight 直调定 277 来源、三个高度方法查父类/分类。
+- 任务 074 REV19（2026-12-09 00:06–00:25）：断重入路（P0-0：didAddSubview 只标 dirty + 合并调度 + 独立 sweepRunning
+  + cell 构建期守卫 + 删 visibleCells）+ 白块三态目标（P0-1：176/322.5/277/423.5，改 #5 约束，删 persist 重写）
+  + 编码归一化（P0-2：规则 A–E + runtime 二次验证）+ 恢复取样（编码已由 076 表证实）。
+  Ai-TuTu `326a2ea`，三件套 deb 80,942 B `7f51194744b1`、dylib 278,680 B `1ed916f9ef7d`。
+  记录见 [sessions/2026-12-09-task-074-rev19.md](sessions/2026-12-09-task-074-rev19.md)。
+  下一步：真机第一关（启动+刷新5次+聊天列表3次不崩）、白块落哪态、P0-2 归一化日志、找卡片行数据层来源。

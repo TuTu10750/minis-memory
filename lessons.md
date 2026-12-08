@@ -262,3 +262,30 @@
 - 验证：已验（14,839 类 / 281,128 方法 / 1.8s）。
 - 用了 1 次（076）。
 - 状态：可用。
+
+
+## M-023 UIKit 回调里同步跑遍历会重入建 cell 致 SIGABRT
+
+- 适用问题：在 `-didAddSubview:` 之类的 UIKit 回调里同步跑「遍历视图树 + 读 UITableView 状态」的清理逻辑。
+- 方法：
+  1. 回调里**只标 dirty + 合并调度**（`dispatch_async` 到主线程下一轮），绝不同步跑遍历。
+  2. 遍历里**禁调** `visibleCells` / `indexPathsForVisibleRows` / `cellForRowAtIndexPath:`——这些在表更新中途会触发
+     `_updateVisibleCellsNow` → 重入 `_createPreparedCell` → UIKit 抛内部一致性异常 → `abort()`（EXC_BAD_ACCESS/SIGABRT）。
+  3. 独立 `sweepRunning` 守卫 + cell 构建期深度计数守卫（不与 cellForRow 的守卫共用）；defer once 不许变无限重试。
+  4. 只读视图层级遍历定位目标，认不出就安全跳过，不退回 visibleCells。
+- 来源：本方法论（074 REV18 真机 16.2 秒 SIGABRT，REV19 P0-0 修复）。
+- 验证：已改并编过；真机待验。
+- 用了 1 次（REV19）。
+- 状态：可用（真机待验）。
+
+## M-024 ObjC type encoding 比较要按类型结构，不能全局删数字
+
+- 适用问题：replacement 安装前校验方法签名，`method_getTypeEncoding` 返回带 ABI 偏移的串（`v24@0:8d16`）。
+- 方法：写一个按 type encoding 语法逐字符解析的归一化器——只剥**顶层**类型之间的 frame size/offset 数字；
+  嵌套类型（`[4d]`、`{...}`、`(...)`）整段保留；限定符（`r/n/N/o/O/R/V`）保留；`@` 与 `@?` 区分；未知编码 fail-closed。
+  再用 `method_getNumberOfArguments` / `method_copyReturnType` / `method_copyArgumentType` 做 runtime 二次验证。
+  **不许用 `[0-9]` 全删再比字符串**（会把 `[4d]` 和 `[8d]` 当成一样）。
+- 来源：本方法论（074 REV18 钩子因写死 `v@:d` 四字符被 `v24@0:8d16` 判 mismatch 跳过；REV19 P0-2 修复）。
+- 验证：已改并编过；真机待验。
+- 用了 1 次（REV19）。
+- 状态：可用（真机待验）。
