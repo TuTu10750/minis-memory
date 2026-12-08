@@ -135,3 +135,56 @@
 - 验证：已验。
 - 用了 1 次（074 REV16）。
 - 状态：可用。
+
+
+## M-012 replacement 返回类型错配在 ARC 下会直接致崩
+
+- 适用问题：给返回 void 的方法装 replacement，却声明成了 `id` / `NSArray *`。
+- 方法：装之前 `method_getTypeEncoding(m)` 取首字符，**必须比对**（`v` 才是 void）。只记日志不比对 = 没核对。
+  签名错了的危害：ARC 会对 void 调用后 x0 里残留的垃圾做 `objc_retainAutoreleasedReturnValue`，
+  直接读坏 class bits → EXC_BAD_ACCESS。“纯透传所以签名无所谓”是错的。
+- 来源：本方法论（074 REV16 启动 3 秒闪退，.ips 崩溃帧 `objc_retain` 在 `r16_setAllSessions` 内；REV17 修复）。
+- 验证：已验——REV17 加了比对 + 下线取样器，干净检出 0 error。
+- 用了 1 次（074 REV17）。
+- 状态：可用（真机待验）。
+
+## M-013 取样读输入参数，不读返回值
+
+- 适用问题：给 `setAllSessions:` 这类「过滤后再转发」的方法写取样器。
+- 方法：只读传入的数组参数（`sessions.count` / 遍历输入），**不调 orig 拿返回值再读**；
+  多个返回值依赖就会多一个致崩点。原版 M-1 也是过滤输入数组、从不用返回值。
+- 来源：本方法论（REV16 才凭空加「调 orig 拿原数组」，直接撞上 void 返回）。
+- 验证：已按此写 `r17_setAllSessions`。
+- 用了 1 次（074 REV17）。
+- 状态：可用。
+
+## M-014 幂等判断的基准要取目标值，不是当前值
+
+- 适用问题：校验循环里判断「当前状态是否已等于我要的值」。
+- 方法：基准用**按规则算出的目标值**；用「当前 frame / 当前 state」当基准时，宿主一旦恢复旧值，
+  目标恰好等于当前，函数就静默返回、永远改不回来（REV16 白块根因：contentH 用嵌套表当前 frame.maxY，
+  宿主恢复 y=109/高168 后 contentH=277 恰好等于 header 现高 → 静默 return）。
+- 来源：本方法论（REV16 白块，REV17 修为目标值基准 + 约束级修法）。
+- 验证：已改；真机待验。
+- 用了 1 次（074 REV17）。
+- 状态：可用（真机待验）。
+
+## M-015 约束驱动的 frame 改写一定被推回来，要改 constant
+
+- 适用问题：每次写 frame.y=0，下一轮布局又变回 109。
+- 方法：先看 `translatesAutoresizingMaskIntoConstraints` 与 `constraints` 清单，
+  找到那条把值钉住的约束（按「类 + firstAttribute/secondAttribute + isActive + constant 值」定位，**不要用数组下标**），
+  改它的 `constant`（或 `isActive=NO`）。frame 写值只作兜底并记日志，不能当修法。
+- 来源：本方法论（REV15/REV16 两轮 frame 修法均失败；REV16 真机 y109 probe 给出 `topFix.constraint top const=109 active=1`）。
+- 验证：REV17 已改 constant→0；真机待验。
+- 用了 1 次（074 REV17）。
+- 状态：可用（真机待验）。
+
+## M-016 backtrace 必须走 BHLog 才进真机文件日志
+
+- 适用问题：想看调用栈，结果真机 `BHOverlay.log` 里一行都没有。
+- 方法：项目里 `NSLog` 只到系统日志，`BHLog` 才同时写 `Documents/BHOverlay.log`。栈输出的每一行都要用 `BHLog`。
+- 来源：本方法论（REV16 M-2）。
+- 验证：REV17 已全改 `BHLog`。
+- 用了 1 次（074 REV17）。
+- 状态：可用。

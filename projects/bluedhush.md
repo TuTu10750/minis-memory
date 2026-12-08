@@ -3,14 +3,13 @@
 适用范围：仅 BluedHush 新搭建插件（Ai-TuTu `projects/bluedhush/`）。
 旧 1:1 逆向已暂停封存，不在本页范围内；LiveContainer 是另一个项目，不碰、不报。
 
-## 当前状态（2026-12-08 20:05）
+## 当前状态（2026-12-08 21:35）
 
-- 任务 074 REV16 **代码侧完成、干净检出 0 error 编过、真机未测**。
-  Ai-TuTu 代码 `4345955`；三件套 deb 78,524 B `79665ba52470`、dylib 261,752 B `f8386a20f808`、plist 76 B；tag `074R16-20261208`。
-- REV16 修：白块三处根因（contentH 目标值基准 / caller 探针改前后值+背调 / 早返全程留痕）、
-  我的页服务 cell 三路 key 统一到 no_mine_service、purgeResidual 接进 sweep walk、
-  新 key no_official_acct + P-A setAllSessions 取样钩子（**过滤器未写，谓词待取样定**）、soulmate 日志节流。
-- **REV14 / REV12 / REV10 / REV9 禁装**；设备从 REV15 升级装 REV16；闪退回滚 **REV15**。
+- 任务 074 REV17 **代码侧完成、干净检出 0 error 编过、真机未测**。
+  Ai-TuTu 代码 `6f86694`；三件套 deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`、plist 76 B；tag `074R17-20261208`。
+- REV17 修：REV16 致命闪退（P-A 取样器 `NSArray *` 声明 vs 真实 void → 默认下线 + void 签名 + definesSelf/编码比对）、
+  白块 (a) 约束级修法（top 约束 constant 109→0）、contentH<=1 拆早返、backtrace 改 BHLog。
+- **REV16 / REV14 / REV12 / REV10 / REV9 禁装**；设备从 REV15 升级装 REV17；闪退回滚 **REV15**。
 - v1 只做 fkj 起步源码的 12 组 hook；开关默认全开；宿主 Blued 7.50.3；包名 com.aitu.bluedhush 1.0.0。
 
 ## 仓库链接
@@ -34,18 +33,19 @@
 
 ## 最新任务
 
-- 074 REV16（代码完成、真机待测）。记录见
-  [sessions/2026-12-08-task-074-rev16.md](../sessions/2026-12-08-task-074-rev16.md)。
-- 待补：白块 dump 验收、P-A 取样行 → 定谓词 → 写过滤器、我的页三假设判定、(a)/(b) 约束选择。
+- 074 REV17（代码完成、真机待测）。记录见
+  [sessions/2026-12-08-task-074-rev17.md](../sessions/2026-12-08-task-074-rev17.md)。
+- 待补：真机第一关（启动 10 秒 + 聊天列表 3 次不崩）、`setAllSessions:` 编码实证、白块 dump 验收、
+  contentH<=1 的 (i)/(ii)/(iii) 判定、我的页三假说、8 项开关恢复。
 
 ## 关键数字
 
-- REV16 三件套：deb 78,524 B `79665ba52470`、dylib 261,752 B `f8386a20f808`、plist 76 B `8c97ffce1adc`。
-- REV15（当前设备版本）：deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`。
-- 白块根因数字：嵌套表 y=109 + 高 168 = 277 = 主表 header 高；`nearby header fixed` 65 秒 0 条。
-- `BHSettingsKeys.h` **22 行** / 19 个 key（新增 no_official_acct）。
-- replacement 18 个、guard 25 个（+1 P-A）、reloadData 1 处（DelegatePatch:765）。
-- 沙箱 sg-sgp04；build 脚本 `D=$(pwd)`；大文件回传走 tar.gz + ssh cat。
+- REV17 三件套：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`、plist 76 B `8c97ffce1adc`。
+- REV15（当前设备版本，回滚位）：deb 76,180 B `e72a583945da`、dylib 261,648 B `f00800382f5c`。
+- **REV16 禁装**（启动 3 秒闪退）：deb 78,524 B `79665ba52470`。
+- 计数：replacement 18（12 r12_ + 6 r14_）、guard 25（19+6）、`cellForRowAtIndexPath:` 4 处 0 调用、reloadData 1 处(:765)。
+- `BH_ENABLE_PA_SAMPLER 0`（P-A 取样器默认下线，编码未确认）。
+- 沙箱 sg-sgp04；build 脚本 `D=$(pwd)`；大文件回传走 tar.gz + scp。
 
 ## 边界（红线）
 
