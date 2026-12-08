@@ -48,8 +48,8 @@
 
 ## 进行中的任务
 
-- 任务 074 REV18（2026-12-08 22:33–22:50）：修目标值 1.0→67（contentSize 兜底 + rowH 哨兵不求和 + 断自强化塌陷）
-  + header 粘住（probe a/b/c + 刷新后重写）+ M-1 参数形状比对。
-  Ai-TuTu `3c3c73d`，三件套 deb 79,742 B `1cfca44a7fc9`、dylib 278,152 B `b45172b17dc5`。
-  记录见 [sessions/2026-12-08-task-074-rev18.md](sessions/2026-12-08-task-074-rev18.md)。
-  下一步：真机看 +5s 是否仍 67、p_topHeight/syncTopHeader 两行定 (1)/(2)、蓝卡两份 dump、完整日志定编码。
+- 任务 075 objc-meta-dump（2026-12-08 22:58–23:05）：**表不存在，如实上报**。沙箱 `/root/blued/` 目录整个不在，
+  全盘 `find` 0 命中；历史上这张表从未生成过（074 主任务 / REV6 / 069 三处记忆均为「objc_meta 不存在」）。
+  未推表文件；`setAllSessions:` 编码仍无实证，`BH_ENABLE_PA_SAMPLER` 保持 0。
+  记录见 [sessions/2026-12-08-task-075-objc-meta-dump.md](sessions/2026-12-08-task-075-objc-meta-dump.md)。
+  待父侧定：①降级「先核 objc_meta」铁律为运行时探测 ②另派真 dump 任务 ③等真机完整日志的 `P-A install: typeEncoding=` 行。

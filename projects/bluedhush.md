@@ -33,9 +33,11 @@
 
 ## 最新任务
 
-- 074 REV18（代码完成、真机待测）。记录见
-  [sessions/2026-12-08-task-074-rev18.md](../sessions/2026-12-08-task-074-rev18.md)。
-- 待补：真机白块（+5s 仍 67）、p_topHeight/syncTopHeader 定 (1)/(2)、蓝卡两份 dump、完整日志定编码、三假说、开关、面板。
+- 075 objc-meta-dump（2026-12-08）：**表不存在**，如实上报，未推表文件。记录见
+  [sessions/2026-12-08-task-075-objc-meta-dump.md](../sessions/2026-12-08-task-075-objc-meta-dump.md)。
+- 074 REV18（代码完成、真机待测）：白块目标值 1.0→67 + header 粘住 probe + 参数形状比对。
+- 待补：真机白块（+5s 仍 67）、p_topHeight/syncTopHeader 定 (1)/(2)、蓝卡两份 dump、
+  **`setAllSessions:` 编码（表路线已断，只剩完整日志或真 dump）**、三假说、开关、面板。
 
 ## 关键数字
 
