@@ -80,3 +80,25 @@
 - 验证：已验——改成存槽后编译通过、@finally 成对、开关关走 orig 的日志路径正确。
 - 用了 1 次（074 REV14，2026-12-08）。
 - 状态：可用。
+
+
+## M-007 给 @implementation 插方法要按带 ivar 花括号的完整串定位
+
+- 适用问题：往已有 `@implementation` 里补一个方法。
+- 方法：用 `@implementation <类名> {`（带 `{`）定位 ivar 块，或先确认 `@implementation <类名>\n` 后面**不是**
+  另一个类（例如 `@implementation BHOverlay` 会先命中 `@implementation BHOverlayWindow`，一刀切下去把类声明切断）。
+  插完必检查 `@end` 数量与 `@implementation` 配对。
+- 来源：本方法论（074 REV15，2026-12-08，切断了 BHOverlayWindow 的声明，回退重建）。
+- 验证：已验——按 `{` 定位后 structure 正常、编过。
+- 用了 1 次（074 REV15）。
+- 状态：可用。
+
+## M-008 Objective-C 两个类之间转调静态实例：加类方法
+
+- 适用问题：A 类（BHPanel）里想用 B 类（BHOverlay）实例的状态做判定。
+- 方法：在 B 加 `+ (BOOL)xxx:(id)a { return gB ? [gB xxx:a] : NO; }`，并在 B 的 `.h` 声明
+  `+ (BOOL)xxx:(id)a;`（不声明会报 "no known class method for selector"）。
+- 来源：本方法论（074 REV15 防抖统一入口）。
+- 验证：已验。
+- 用了 1 次（074 REV15）。
+- 状态：可用。
