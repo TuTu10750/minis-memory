@@ -48,8 +48,9 @@
 
 ## 进行中的任务
 
-- 任务 075 objc-meta-dump（2026-12-08 22:58–23:05）：**表不存在，如实上报**。沙箱 `/root/blued/` 目录整个不在，
-  全盘 `find` 0 命中；历史上这张表从未生成过（074 主任务 / REV6 / 069 三处记忆均为「objc_meta 不存在」）。
-  未推表文件；`setAllSessions:` 编码仍无实证，`BH_ENABLE_PA_SAMPLER` 保持 0。
-  记录见 [sessions/2026-12-08-task-075-objc-meta-dump.md](sessions/2026-12-08-task-075-objc-meta-dump.md)。
-  待父侧定：①降级「先核 objc_meta」铁律为运行时探测 ②另派真 dump 任务 ③等真机完整日志的 `P-A install: typeEncoding=` 行。
+- 任务 076 class-dump-7.50.3（2026-12-08 23:18–23:35）：**成功**。用 Arue 传的 7.50.3 IPA（未加密 cryptid=0）
+  自写 ObjC 元数据解析器 dump 出整份类表：**14,839 类 / 281,128 方法 / 295,967 行**，
+  已推 TanTa `bluedhush-exchange/tables/objc_meta-7.50.3.txt`（SHA `85a518768df1…`）。
+  **`setAllSessions:` = `v24@0:8@16`（void）**，REV16 闪退根因坐实；`p_topHeight` = `d`；`synchronizeTopHeaderWithHeight:` = `v@:d`。
+  记录见 [sessions/2026-12-08-task-076-class-dump.md](sessions/2026-12-08-task-076-class-dump.md)。
+  下一步：REV19 —— 宏改 1 恢复取样、p_topHeight 直调定 277 来源、三个高度方法查父类/分类。

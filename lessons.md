@@ -233,3 +233,32 @@
 - 验证：已查证（12 处查找位置全部 0 命中，含记忆库三处旧记录）。
 - 用了 1 次（075）。
 - 状态：可用。
+
+
+## M-021 链接后的 Mach-O：__objc_methlist 的 entsize=24，name/types 是绝对指针
+
+- 适用问题：自写 ObjC 元数据解析器，从 iOS 二进制的 __objc_methlist 抽方法名与类型编码。
+- 方法：
+  1. 不要照 iOS 老格式（entsize=12、name/types 为 4 字节相对偏移）解——链接后的最终二进制里 **entsize 常见 24**，
+     第一项是 `name(8B 绝对指针) types(8B 绝对指针) imp(8B)` 再加 4B 填充。
+  2. 先读 `(entsize,count)` 头，打印前 3 项的原始 hex，看前两个 8 字节是否落在 `__objc_methname`/`__objc_methtype` 段内——
+     落在段内就是绝对指针，否则才是相对偏移。
+  3. **类方法不在类的 baseMethods 里**：在类的 isa（偏移 0）指向的 meta-class 的 baseMethods。
+     两类分开解，类方法输出时加 `+` 前缀。
+  4. 判断 ISA/data 指针要注意低位标志：`data_ptr & 0x00007ffffffffff8` 才是 class_ro_t。
+- 来源：本方法论（076 任务，7.50.3 宿主 161 MB arm64 二进制，14,839 类 / 281,128 方法）。
+- 验证：已验——dump 出 `BDSessionViewController setAllSessions: v24@0:8@16`，与 .ips 崩溃帧吻合。
+- 用了 1 次（076）。
+- 状态：可用。
+
+## M-022 Linux 沙箱没有 class-dump 时，自写 Python 解析器是正解
+
+- 适用问题：要在 Linux 沙箱 dump iOS 类的 ObjC 元数据。
+- 方法：`class-dump` / `class-dump-z` / `jtool2` / `ipsw` / `llvm-objdump` / `llvm-readobj` / `otool`
+  通常都没有；`apt-get install class-dump` 找不到包；`llvm` 装了命令也不在 PATH；`macholib` 只解 Mach-O 头不解 ObjC。
+  → 直接自写 Python（struct 解析 LC_SEGMENT_64 → __objc_classlist → class_ro_t → baseMethods），
+  ~130 行、1.8 秒 dump 完 161 MB 二进制。
+- 来源：本方法论（076）。
+- 验证：已验（14,839 类 / 281,128 方法 / 1.8s）。
+- 用了 1 次（076）。
+- 状态：可用。

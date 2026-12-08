@@ -33,19 +33,21 @@
 
 ## 最新任务
 
-- 075 objc-meta-dump（2026-12-08）：**表不存在**，如实上报，未推表文件。记录见
-  [sessions/2026-12-08-task-075-objc-meta-dump.md](../sessions/2026-12-08-task-075-objc-meta-dump.md)。
+- 076 class-dump-7.50.3（2026-12-08）：**成功**。整份类表已归档 TanTa `tables/objc_meta-7.50.3.txt`
+  （14,839 类 / 281,128 方法，SHA `85a518768df1…`）。`setAllSessions:` = `v24@0:8@16`（void）。
+  记录见 [sessions/2026-12-08-task-076-class-dump.md](../sessions/2026-12-08-task-076-class-dump.md)。
 - 074 REV18（代码完成、真机待测）：白块目标值 1.0→67 + header 粘住 probe + 参数形状比对。
-- 待补：真机白块（+5s 仍 67）、p_topHeight/syncTopHeader 定 (1)/(2)、蓝卡两份 dump、
-  **`setAllSessions:` 编码（表路线已断，只剩完整日志或真 dump）**、三假说、开关、面板。
+- 待补（REV19）：宏改 1 恢复取样、`p_topHeight`（`d`）直调定 277 来源、
+  `synchronizeTopHeaderWithHeight:`（`v@:d`）装定位钩子、三个高度方法查父类/分类、真机白块/蓝卡/开关/面板。
 
 ## 关键数字
 
-- REV18 三件套：deb 79,742 B `1cfca44a7fc9`、dylib 278,152 B `b45172b17dc5`、plist 76 B。
-- REV17（设备当前版本）：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`。
-- 白块关键数：目标 67（contentSize）、REV17 算成 1.0（sumH=-4.0, rowH=-1.0）；header 277 = 109+168。
-- 计数：replacement 编译态 18 / 源码态 19；guard 25/26；`cellForRowAtIndexPath:` 4 处 0 调用；reloadData 1 处(:765)。
-- `BH_ENABLE_PA_SAMPLER 0`（编码仍未确认）。
+- 7.50.3 类表：14,839 类 / 281,128 方法 / 295,967 行 / 15,486,647 B / SHA `85a518768df1718326f9bf9545ade6c7f8ed970dbfd6902d0a5f6247d58fa1fd`；`BD*` 类 3,759。
+- 已归档三处：TanTa `tables/objc_meta-7.50.3.txt`、本机 `/var/minis/shared/bluedhush/tables/`、`/var/minis/workspace/tables/`。
+- IPA：`/root/blued7503.ipa` 247,569,909 B，SHA `0f77a03789eda578…`，版本 7.50.3，cryptid=0。
+- 关键编码：`BDSessionViewController setAllSessions: v24@0:8@16`；`BDNearbyTopFixView p_topHeight d16@0:8`；
+  `synchronizeTopHeaderWithHeight: v24@0:8d16`；`+/-vipCardHeight d16@0:8`；`updateVipCardHidden: v20@0:8B16`。
+- 沙箱 dump 脚本：`/root/dump76b.py`；原表 `/root/dump76/table.txt`。
 
 ## 边界（红线）
 
