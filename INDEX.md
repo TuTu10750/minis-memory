@@ -48,9 +48,8 @@
 
 ## 进行中的任务
 
-- 任务 074 REV19（2026-12-09 00:06–00:25）：断重入路（P0-0：didAddSubview 只标 dirty + 合并调度 + 独立 sweepRunning
-  + cell 构建期守卫 + 删 visibleCells）+ 白块三态目标（P0-1：176/322.5/277/423.5，改 #5 约束，删 persist 重写）
-  + 编码归一化（P0-2：规则 A–E + runtime 二次验证）+ 恢复取样（编码已由 076 表证实）。
-  Ai-TuTu `326a2ea`，三件套 deb 80,942 B `7f51194744b1`、dylib 278,680 B `1ed916f9ef7d`。
-  记录见 [sessions/2026-12-09-task-074-rev19.md](sessions/2026-12-09-task-074-rev19.md)。
-  下一步：真机第一关（启动+刷新5次+聊天列表3次不崩）、白块落哪态、P0-2 归一化日志、找卡片行数据层来源。
+- 任务 074 REV20（2026-12-09 00:37–00:55）：修 REV19 的 F-1 致命（:459 格式串 8 占位符 7 实参 → 补 owner 实参 + BHLog 加 NS_FORMAT_FUNCTION）
+  + M-1（三条直调 sweepNow 路径接 cell 构建期守卫）+ L-1~L-5 清低危（计数 20/29、删死代码、嵌套表唯一性、清注释）。
+  Ai-TuTu `c3851e2`，三件套 deb 80,698 B `0ddbb798eb60`、dylib 278,664 B `f3844a602a08`；TanTa 推送 `7550572`。
+  记录见 [sessions/2026-12-09-task-074-rev20.md](sessions/2026-12-09-task-074-rev20.md)。
+  下一步：真机第一关（启动+进身边页一次 F-1 回归+刷新5次+聊天列表3次不崩）、白块落哪态、P0-2/P0-3、p_baseHeaderHeight 归属。

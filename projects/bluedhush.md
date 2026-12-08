@@ -33,18 +33,18 @@
 
 ## 最新任务
 
-- 074 REV19（代码完成、真机待测）：断重入路 + 白块三态目标 + 编码归一化 + 恢复取样。记录见
-  [sessions/2026-12-09-task-074-rev19.md](../sessions/2026-12-09-task-074-rev19.md)。
-- 待补：真机第一关（启动+刷新5次+聊天列表3次不崩）、白块落哪态（大概率 277/423.5，非 176）、
-  P0-2 归一化日志、P0-1 找卡片行数据层来源、`p_baseHeaderHeight` 归属核对。
+- 074 REV20（代码完成、真机待测）：修 F-1 格式串闪退 + M-1 守卫接线 + L-1~L-5 清低危。记录见
+  [sessions/2026-12-09-task-074-rev20.md](../sessions/2026-12-09-task-074-rev20.md)。
+- 待补：真机第一关（启动+进身边页一次 F-1 回归+刷新5次+聊天列表3次不崩）、白块落哪态（大概率 277/423.5）、
+  P0-2 归一化日志、P0-3 蓝卡 dump×2、p_baseHeaderHeight 归属。
 
 ## 关键数字
 
-- REV19 三件套：deb 80,942 B `7f51194744b1`、dylib 278,680 B `1ed916f9ef7d`、plist 76 B。
+- REV20 三件套：deb 80,698 B `0ddbb798eb60`、dylib 278,664 B `f3844a602a08`、plist 76 B。
 - REV17（设备当前版本）：deb 78,034 B `c0e7c734684d`、dylib 261,696 B `f9a78313d776`。
-- 白块基线：宿主稳定恢复 Header = 423.5（109+101+146.5+67）；三态目标 176/322.5/277/423.5。
-- 计数：replacement 编译态 19 / 源码态 20；guard 26/27；`cellForRowAtIndexPath:` **4 处**（任务书写 5 处）；reloadData 1 处。
-- `BH_ENABLE_PA_SAMPLER` 已改 1（编码由 076 表证实 `v24@0:8@16`）。
+- 计数：replacement 20/20、guard 29/29；`cellForRowAtIndexPath:` 4 处；reloadData 1 处（DelegatePatch:771）。
+- F-1 根因：BHLog :459 格式串 8 占位符 7 实参（漏 owner）；已补 + 两处加 NS_FORMAT_FUNCTION。
+- `BH_ENABLE_PA_SAMPLER` = 1（编码由 076 表证实 `v24@0:8@16`）。
 
 ## 边界（红线）
 

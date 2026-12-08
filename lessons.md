@@ -289,3 +289,17 @@
 - 验证：已改并编过；真机待验。
 - 用了 1 次（REV19）。
 - 状态：可用（真机待验）。
+
+
+## M-025 BHLog 这类无 NS_FORMAT_FUNCTION 的日志函数，格式串错位编译器拦不住
+
+- 适用问题：自定义 `void BHLog(NSString *fmt, ...)` 用 `initWithFormat:arguments:`，格式串占位符数与实参数不一致时，
+  编译 0 error，但 `%@` 吃到整数会 `EXC_BAD_ACCESS`（对 (id)8 发 description）。
+- 方法：
+  1. 声明处加 `NS_FORMAT_FUNCTION(1, 2)`（定义处也加双保险），让编译器做格式检查——错位会报 `-Werror,-Wformat-insufficient-args`。
+  2. 每处 BHLog 调用逐项数占位符与实参；注意三元表达式里的逗号会被粗糙脚本误切，手工复核。
+  3. 验证方法：故意写一个错位调用，确认编译器报错，再删掉。
+- 来源：本方法论（074 REV19 的 :459 #5 约束日志 8 占位符 7 实参，首次进身边页即闪退；REV20 修复）。
+- 验证：已验——加 NS_FORMAT_FUNCTION 后故意错位调用被编译器拦住。
+- 用了 1 次（REV20）。
+- 状态：可用。
