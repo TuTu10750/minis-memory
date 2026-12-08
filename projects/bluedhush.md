@@ -3,13 +3,14 @@
 适用范围：仅 BluedHush 新搭建插件（Ai-TuTu `projects/bluedhush/`）。
 旧 1:1 逆向已暂停封存，不在本页范围内；LiveContainer 是另一个项目，不碰、不报。
 
-## 当前状态（2026-12-06 23:11）
+## 当前状态（2026-12-08 16:12）
 
-- 任务 066 进行中：无大圈自由漂浮面板 + 弹出/收回全套动画。
-  任务书已推 TanTa，Minis 执行中；三件套未回。
-- 任务 065 已交付并真机验证（2026-12-06 21:24，三件套 deb 39,274 B、
-  dylib 127,584 B、plist 76 B）；真机反馈 6 指出大圆盘仍发白且对不齐，
-  由任务 066 解决。
+- 任务 074 REV13 **代码侧完成、干净检出 0 error 编过、真机未测**。
+  Ai-TuTu 代码 `cfe32df`、产物 `e330254`；三件套 deb 69,362 B `ee802669589a`、
+  dylib 228,176 B `c5238747a02d`、plist 76 B `8c97ffce1adc`；tag `074R13-20261208`。
+- REV13 修了 REV12 的三致命：F-1（新 key 没 `#define`，源码编不过）、F-2（sizeForItem 双 patch
+  导致我的页 cell 塌成 1×1pt）、F-3（M-2 开关关直接返 0 且标志永不清零）。
+- **REV12 / REV10 / REV9 一律禁装**；设备从 REV11 升级装 REV13；REV13 若闪退回滚 072。
 - v1 只做 fkj 起步源码的 12 组 hook；开关默认全开；不要激活码锁；
   宿主 Blued 7.50.3；包名 com.aitu.bluedhush 1.0.0。
 
@@ -34,15 +35,18 @@
 
 ## 最新任务
 
-- 066（进行中）：无大圈自由漂浮面板。记录见
-  [sessions/2026-12-06-task-066-panel-free.md](../sessions/2026-12-06-task-066-panel-free.md)。
-  任务书 commit：`df8f67c9d85a60685f956ce3288052e05d3d1ba7`。
+- 074 REV13（代码完成、真机待测）：修 REV12 三致命 + 四中危 + mine probe 改登记通道。
+  记录见 [sessions/2026-12-08-task-074-rev13.md](../sessions/2026-12-08-task-074-rev13.md)。
+- 待补：真机全项验收、我的页 dump（连续 3 轮缺）、P-A `p_insertRecommendUserModelsIfNeeded` 取样、
+  第三处爱心 PAG 资源名、身边 12 行身份确认。
 
 ## 关键数字
 
-- 065 三件套：deb 39,274 B、dylib 127,584 B、plist 76 B。
-- 12 开关 key 前缀 `BHSwitch_`，默认全开；Tweak.xm 31 处门控，SHA 前 12 `5393c47c8f78`。
-- 066 build tag：`066-20261206`；日志：沙盒 `Documents/BHOverlay.log`。
+- REV13 三件套：deb 69,362 B `ee802669589a`、dylib 228,176 B `c5238747a02d`、plist 76 B `8c97ffce1adc`。
+- REV11（当前设备版本）：deb 64,364 B `306b6c0a`、dylib 211,456 B `e3dc7c7a`；回滚底线 072 deb 46,096 B `b9ffd749`。
+- `+vipCardHeight` 基线 **147.4**（P-B 实测），开关开应为 0。
+- 12 开关 key 前缀 `BHSwitch_`，默认全开；REV13 后 `BHSettingsKeys.h` 21 行 / 18 个 key。
+- 沙箱：sg-sgp04，`make -j1 package DEBUG=0 MODULESFLAGS= ARCHS=arm64`；build 脚本必须 `D=$(pwd)`。
 
 ## 边界（红线）
 

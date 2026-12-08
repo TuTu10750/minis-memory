@@ -31,6 +31,11 @@
   终态改用 `setInterval` 驱动帧循环（必须传时间戳）。
   详见 [lessons.md](lessons.md)。
 
+- M-004：沙箱回传大文件（>100KB base64）会被静默截断/污染 —— 改沙箱侧 `tar -czf` 后
+  `ssh 'cat file'` 重定向下载，两端 sha256 对齐。详见 [lessons.md](lessons.md)。
+- M-005：编译脚本禁止写死绝对路径（`cd /root/blobXXX`），一律 `D=$(pwd)`，
+  否则「干净检出编译」会悄悄编别的目录，靠 dylib 哈希对比才发现。详见 [lessons.md](lessons.md)。
+
 ## 技能
 
 - session-memory：本仓库的使用方法（开工读什么、做完写什么、怎么写回去）。
@@ -38,11 +43,12 @@
 
 ## 项目
 
-- BluedHush（新搭建，Ai-TuTu `projects/bluedhush/`）：当前任务 066 无大圈自由漂浮面板，进行中。
+- BluedHush（Ai-TuTu `projects/bluedhush/`）：当前任务 **074 REV13** 代码侧完成、真机未测。
   详见 [projects/bluedhush.md](projects/bluedhush.md)。
 
 ## 进行中的任务
 
-- 任务 066（2026-12-06）：无大圈自由漂浮面板 + 弹出/收回全套动画。
-  任务书已推 TanTa，Minis 执行中。记录见
-  [sessions/2026-12-06-task-066-panel-free.md](sessions/2026-12-06-task-066-panel-free.md)。
+- 任务 074 REV13（2026-12-08）：修 REV12 三致命 F-1/F-2/F-3 + 独立 key + mine 登记通道。
+  Ai-TuTu `cfe32df`，三件套 deb 69,362 B `ee802669589a`。
+  记录见 [sessions/2026-12-08-task-074-rev13.md](sessions/2026-12-08-task-074-rev13.md)。
+  下一步：真机测 + 补我的页 dump + P-A 取样。
