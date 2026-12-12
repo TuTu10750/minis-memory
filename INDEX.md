@@ -40,6 +40,9 @@
 
 - session-memory：本仓库的使用方法（开工读什么、做完写什么、怎么写回去）。
   详见 [skills/session-memory/SKILL.md](skills/session-memory/SKILL.md)。
+- 全部 skill 同步仓（2026-12-12）：私有仓库 `TuTu10750/minis-skills`，232 个 skill 文本全量。
+  用法：先读该仓 `INDEX.md` 总目录找技能，再读对应 `<skill名>/SKILL.md` 全文；不要全仓加载。
+  二进制素材（字体/图片/音频）未同步。Muse 侧新装或更新 skill 后同步推送到该仓。
 
 ## 项目
 
