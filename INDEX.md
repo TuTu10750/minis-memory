@@ -40,7 +40,7 @@
 
 - session-memory：本仓库的使用方法（开工读什么、做完写什么、怎么写回去）。
   详见 [skills/session-memory/SKILL.md](skills/session-memory/SKILL.md)。
-- 全部 skill 同步仓（2026-12-12）：私有仓库 `TuTu10750/minis-skills`，249 个 skill 文本全量（含 huashu-art-motion、mv-director、architecture-audit、acting-performance、character-asset-card、realistic-scene-asset、defect-audit-loop、canvas_node_dispatch、affectui、irodori-cpu、better-ui、better-motion、better-writing）。
+- 全部 skill 同步仓（2026-12-12）：私有仓库 `TuTu10750/minis-skills`，250 个 skill 文本全量（含 huashu-art-motion、mv-director、architecture-audit、acting-performance、character-asset-card、realistic-scene-asset、defect-audit-loop、canvas_node_dispatch、affectui、irodori-cpu、better-ui、better-motion、better-writing、reading-micro-interactions）。
   用法：先读该仓 `INDEX.md` 总目录找技能，再读对应 `<skill名>/SKILL.md` 全文；不要全仓加载。
   二进制素材（字体/图片/音频）未同步。Muse 侧新装或更新 skill 后同步推送到该仓。
 
